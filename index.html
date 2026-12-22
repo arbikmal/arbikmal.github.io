@@ -1181,6 +1181,7 @@
       const fromLeaf = dir > 0 ? leafRight : leafLeft;
       const sheet = fromLeaf.cloneNode(true);
       sheet.removeAttribute("id");
+      sheet.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
       sheet.classList.add("turning-sheet", dir > 0 ? "turn-next" : "turn-prev");
       const r = fromLeaf.getBoundingClientRect();
       const p = spreadEl.getBoundingClientRect();

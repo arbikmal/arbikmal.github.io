@@ -426,7 +426,7 @@
     }
     .book .cover-veil {
       position: absolute; inset: 0; z-index: 0; pointer-events: none;
-      background: linear-gradient(180deg, rgba(8, 5, 3, 0.12) 0%, rgba(8, 5, 3, 0.34) 45%, rgba(8, 5, 3, 0.88) 100%);
+      background: linear-gradient(180deg, rgba(8, 5, 3, 0.30) 0%, rgba(8, 5, 3, 0.52) 42%, rgba(8, 5, 3, 0.90) 100%);
     }
     .book .cover-sheen {
       position: absolute; top: -60%; bottom: -60%; left: -70%; width: 45%; z-index: 2;
@@ -439,8 +439,8 @@
       25% { opacity: 1; }
       100% { transform: rotate(8deg) translateX(430%); opacity: 0; }
     }
-    .book-tag, .book-title, .book-meta { z-index: 3; }
-    .book-title { text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75); }
+    .book-tag, .book-title, .book-meta { z-index: 3; text-shadow: 0 1px 6px rgba(0,0,0,.92), 0 0 20px rgba(0,0,0,.7); }
+    .book-title { text-shadow: 0 1px 3px rgba(0,0,0,.95), 0 2px 10px rgba(0,0,0,.9), 0 0 26px rgba(0,0,0,.75); }
     .book.tapped { transform: translateY(-8px) scale(1.02); }
     @media (hover: none) { .book:active { transform: translateY(-8px) scale(1.02); } }
 

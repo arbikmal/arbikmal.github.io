@@ -1122,10 +1122,19 @@
       reader.step = single ? 1 : 2;
       leafLeft.style.display = single ? "none" : "";
       const w = bodyRight.clientWidth;
-      const h = bodyRight.clientHeight;
+      let h = bodyRight.clientHeight;
       if (!w || !h) return;
       const lines = reader.book.content.split("\n");
-      const res = paginateLines(lines, w, h);
+      let res = paginateLines(lines, w, h);
+      // self-correct: the measurer can disagree with the real leaf by a line
+      for (let k = 0; k < 3; k++) {
+        fillLeaf(bodyRight, res.pages[0]);
+        const over = bodyRight.scrollHeight - bodyRight.clientHeight;
+        if (over <= 0) break;
+        h -= over;
+        if (h < 60) break;
+        res = paginateLines(lines, w, h);
+      }
       reader.pages = res.pages;
       reader.starts = res.starts;
       if (keepStartLine != null) {

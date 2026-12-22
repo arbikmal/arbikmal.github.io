@@ -369,6 +369,86 @@
       .page-right { border-left: none; border-bottom: 1px solid rgba(60, 37, 22, 0.18); }
       .ribbon { display: none; }
     }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      margin-bottom: 30px;
+      min-height: 460px;
+      display: flex;
+      align-items: flex-end;
+      background: radial-gradient(120% 120% at 50% 0%, #2a1c11 0%, #170f09 60%, #0f0a06 100%);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+    .hero-art { position: absolute; inset: 0; }
+    .hero-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .hero-cover {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center; z-index: 2; display: none;
+    }
+    .hero-scrim {
+      position: absolute; inset: 0; z-index: 3; pointer-events: none;
+      background: linear-gradient(180deg, rgba(10, 7, 4, 0.08) 0%, rgba(10, 7, 4, 0.30) 42%, rgba(10, 7, 4, 0.90) 100%);
+    }
+    .hero-inner { position: relative; z-index: 4; padding: 30px 26px; width: 100%; }
+    .hero-kicker { color: var(--gold); letter-spacing: 3px; font-size: 0.78rem; margin-bottom: 6px; }
+    .hero-title {
+      font-family: 'Amiri', serif; font-size: 2.6rem; line-height: 1.25;
+      color: var(--gold-soft); margin-bottom: 6px; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6);
+    }
+    .hero-sub { color: #e8dbc7; font-size: 0.95rem; max-width: 640px; margin-bottom: 16px; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.7); }
+    .hero .stat { background: rgba(0, 0, 0, 0.32); backdrop-filter: blur(3px); }
+
+    .moon-glow { animation: moonPulse 9s ease-in-out infinite; transform-origin: 600px 248px; }
+    @keyframes moonPulse { 0%, 100% { opacity: 0.75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.05); } }
+    .cloud { animation: drift 90s linear infinite; }
+    .cloud.c1 { animation-duration: 78s; }
+    .cloud.c2 { animation-duration: 104s; animation-direction: reverse; }
+    .cloud.c3 { animation-duration: 130s; }
+    @keyframes drift { from { transform: translateX(-260px); } to { transform: translateX(260px); } }
+    .stars circle { animation: twinkle 5s ease-in-out infinite; }
+    .stars circle:nth-child(2n) { animation-duration: 7s; animation-delay: -2s; }
+    .stars circle:nth-child(3n) { animation-duration: 6s; animation-delay: -3.5s; }
+    @keyframes twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.9; } }
+
+    /* ---------- Book covers ---------- */
+    .book .cover-art {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; z-index: 0; border-radius: 4px 10px 10px 4px;
+    }
+    .book .cover-veil {
+      position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      background: linear-gradient(180deg, rgba(8, 5, 3, 0.12) 0%, rgba(8, 5, 3, 0.34) 45%, rgba(8, 5, 3, 0.88) 100%);
+    }
+    .book .cover-sheen {
+      position: absolute; top: -60%; bottom: -60%; left: -70%; width: 45%; z-index: 2;
+      background: linear-gradient(100deg, transparent 0%, rgba(255, 228, 170, 0.42) 50%, transparent 100%);
+      transform: rotate(8deg) translateX(-160%); opacity: 0; pointer-events: none;
+    }
+    .book:hover .cover-sheen, .book.tapped .cover-sheen { animation: sheen 1.1s ease-out; }
+    @keyframes sheen {
+      0% { transform: rotate(8deg) translateX(-160%); opacity: 0; }
+      25% { opacity: 1; }
+      100% { transform: rotate(8deg) translateX(430%); opacity: 0; }
+    }
+    .book-tag, .book-title, .book-meta { z-index: 3; }
+    .book-title { text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75); }
+    .book.tapped { transform: translateY(-8px) scale(1.02); }
+    @media (hover: none) { .book:active { transform: translateY(-8px) scale(1.02); } }
+
+    @media (max-width: 640px) {
+      .hero { min-height: 380px; }
+      .hero-title { font-size: 2rem; }
+      .hero-inner { padding: 22px 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .moon-glow, .cloud, .stars circle { animation: none !important; }
+      .book .cover-sheen { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -388,16 +468,137 @@
   </header>
 
   <main>
-    <section class="intro">
-      <div>
-        <h1>ديوان الشعر والأدب</h1>
-        <p>مكتبة رقمية تضم القصائد والنثريات والأرشيف ككتبٍ مرصوصة على أرففٍ خشبية. انقر على أي غلاف لفتح الكتاب.</p>
+    <section class="hero" id="hero">
+      <div class="hero-art" aria-hidden="true">
+      <svg class="hero-scene" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <radialGradient id="moonGrad" cx="42%" cy="38%" r="62%">
+            <stop offset="0%" stop-color="#fff8e6"/>
+            <stop offset="55%" stop-color="#f2e2bd"/>
+            <stop offset="100%" stop-color="#d8bd8a"/>
+          </radialGradient>
+          <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f6e3b6" stop-opacity="0.55"/>
+            <stop offset="45%" stop-color="#e6c27a" stop-opacity="0.20"/>
+            <stop offset="100%" stop-color="#e6c27a" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="skyGrad" cx="50%" cy="18%" r="85%">
+            <stop offset="0%" stop-color="#2b1d12"/>
+            <stop offset="55%" stop-color="#180f08"/>
+            <stop offset="100%" stop-color="#0d0805"/>
+          </radialGradient>
+          <filter id="softBlur" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="10"/>
+          </filter>
+        </defs>
+
+        <rect width="1200" height="520" fill="url(#skyGrad)"/>
+
+        <g class="stars" fill="#f6e6c4">
+          <circle cx="120" cy="90" r="1.6" opacity="0.7"/>
+          <circle cx="240" cy="150" r="1.2" opacity="0.5"/>
+          <circle cx="330" cy="70" r="1.8" opacity="0.65"/>
+          <circle cx="430" cy="120" r="1.2" opacity="0.45"/>
+          <circle cx="700" cy="80" r="1.5" opacity="0.6"/>
+          <circle cx="820" cy="140" r="1.2" opacity="0.5"/>
+          <circle cx="930" cy="90" r="1.8" opacity="0.7"/>
+          <circle cx="1060" cy="160" r="1.3" opacity="0.45"/>
+          <circle cx="180" cy="240" r="1.2" opacity="0.4"/>
+          <circle cx="1010" cy="250" r="1.4" opacity="0.5"/>
+          <circle cx="520" cy="60" r="1.1" opacity="0.4"/>
+          <circle cx="880" cy="40" r="1.3" opacity="0.5"/>
+        </g>
+
+        <circle class="moon-glow" cx="600" cy="248" r="210" fill="url(#glowGrad)"/>
+        <circle class="moon" cx="600" cy="248" r="132" fill="url(#moonGrad)"/>
+        <circle cx="560" cy="212" r="17" fill="#e8d6ac" opacity="0.35"/>
+        <circle cx="632" cy="272" r="24" fill="#e8d6ac" opacity="0.28"/>
+        <circle cx="612" cy="196" r="11" fill="#e8d6ac" opacity="0.25"/>
+
+        <g filter="url(#softBlur)" fill="#3a2a1c" opacity="0.85">
+          <ellipse class="cloud c1" cx="260" cy="300" rx="150" ry="26"/>
+          <ellipse class="cloud c2" cx="880" cy="240" rx="170" ry="24"/>
+          <ellipse class="cloud c3" cx="600" cy="420" rx="230" ry="30" opacity="0.7"/>
+        </g>
+
+        <g class="duet">
+          <ellipse cx="600" cy="452" rx="190" ry="14" fill="#000" opacity="0.45"/>
+
+          <!-- ===== man ===== -->
+          <g class="figure man">
+            <g class="m-body">
+              <animateTransform attributeName="transform" type="rotate"
+                values="0 560 362; 2.2 560 362; 0 560 362; -2.2 560 362; 0 560 362"
+                keyTimes="0;0.25;0.5;0.75;1" calcMode="spline"
+                keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"
+                dur="11s" repeatCount="indefinite"/>
+              <circle cx="554" cy="256" r="17" fill="#140d07"/>
+              <path d="M546 286 C540 316 542 340 545 364 L575 364 C578 340 580 316 574 286 Z" fill="#140d07"/>
+              <path d="M545 360 C532 384 528 404 524 428 L548 428 C552 404 556 382 560 362 Z" fill="#140d07"/>
+              <path d="M562 362 C570 384 578 404 584 428 L608 428 C598 402 588 382 578 360 Z" fill="#140d07"/>
+              <path d="M524 428 L552 428 L550 436 L518 436 Z" fill="#0d0805"/>
+              <path d="M584 428 L610 428 L612 436 L580 436 Z" fill="#0d0805"/>
+              <!-- inner arm to the joined hands (static, in root) -->
+            </g>
+            <path d="M566 292 C580 292 592 296 600 300" stroke="#140d07" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <g transform="translate(546,290)">
+              <g class="m-arm">
+                <animateTransform attributeName="transform" type="rotate"
+                  values="132;142;132;122;132" keyTimes="0;0.25;0.5;0.75;1" calcMode="spline"
+                  keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"
+                  dur="9s" repeatCount="indefinite"/>
+                <rect x="-6" y="-6" width="12" height="86" rx="6" fill="#140d07"/>
+                <rect x="-6" y="-86" width="12" height="46" rx="6" fill="#140d07" transform="rotate(-18)"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- ===== woman ===== -->
+          <g class="figure woman">
+            <g class="w-body">
+              <animateTransform attributeName="transform" type="rotate"
+                values="0 640 364; -2 640 364; 0 640 364; 2 640 364; 0 640 364"
+                keyTimes="0;0.25;0.5;0.75;1" calcMode="spline"
+                keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"
+                dur="11s" repeatCount="indefinite"/>
+              <circle cx="646" cy="260" r="16" fill="#140d07"/>
+              <circle cx="656" cy="244" r="8" fill="#140d07"/>
+              <path d="M636 288 C630 306 632 320 634 332 L658 332 C660 318 662 304 656 288 Z" fill="#140d07"/>
+              <path class="w-skirt" d="M634 328 C616 372 600 404 596 430 L692 430 C688 400 672 366 658 328 Z" fill="#140d07">
+                <animateTransform attributeName="transform" type="skewX"
+                  values="0;-2.5;0;2.5;0" keyTimes="0;0.25;0.5;0.75;1" calcMode="spline"
+                  keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"
+                  dur="8s" repeatCount="indefinite" additive="sum"/>
+              </path>
+              <path d="M610 430 L626 430 L626 438 L606 438 Z" fill="#0d0805"/>
+              <path d="M664 430 L680 430 L684 438 L662 438 Z" fill="#0d0805"/>
+            </g>
+            <path d="M634 294 C620 294 608 297 600 300" stroke="#140d07" stroke-width="10" stroke-linecap="round" fill="none"/>
+            <g transform="translate(654,294)">
+              <g class="w-arm">
+                <animateTransform attributeName="transform" type="rotate"
+                  values="-140;-128;-140;-152;-140" keyTimes="0;0.25;0.5;0.75;1" calcMode="spline"
+                  keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"
+                  dur="10s" repeatCount="indefinite"/>
+                <rect x="-5.5" y="-5.5" width="11" height="80" rx="5.5" fill="#140d07"/>
+                <rect x="-5.5" y="-80" width="11" height="44" rx="5.5" fill="#140d07" transform="rotate(16)"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </svg>
       </div>
-      <div class="stats">
-        <div class="stat"><strong id="statTotal">0</strong><span>إجمالي الكتب</span></div>
-        <div class="stat"><strong id="statPoems">0</strong><span>قصائد</span></div>
-        <div class="stat"><strong id="statEssays">0</strong><span>نثريات ومقالات</span></div>
-        <div class="stat"><strong id="statFavs">0</strong><span>المفضلة</span></div>
+      <div class="hero-scrim"></div>
+      <div class="hero-inner">
+        <p class="hero-kicker">ديوان الشعر والأدب</p>
+        <h1 class="hero-title">مكتبة عربى كمال</h1>
+        <p class="hero-sub">مكتبة رقمية تضم القصائد والنثريات والأرشيف ككتبٍ مرصوصة على أرففٍ خشبية. انقر على أي غلاف لفتح الكتاب.</p>
+        <div class="stats">
+          <div class="stat"><strong id="statTotal">0</strong><span>إجمالي الكتب</span></div>
+          <div class="stat"><strong id="statPoems">0</strong><span>قصائد</span></div>
+          <div class="stat"><strong id="statEssays">0</strong><span>نثريات ومقالات</span></div>
+          <div class="stat"><strong id="statFavs">0</strong><span>المفضلة</span></div>
+        </div>
       </div>
     </section>
 
@@ -740,11 +941,18 @@
           el.className = "book";
           el.style.background = book.color;
           el.innerHTML = `
+            <img class="cover-art" src="assets/covers/${book.id}.webp" alt="" loading="lazy" decoding="async">
+            <span class="cover-veil"></span>
+            <span class="cover-sheen"></span>
             ${isFav ? '<span class="fav-badge" title="في المفضلة">★</span>' : ""}
             <span class="book-tag">${CATEGORY_LABELS[book.category]}</span>
             <h3 class="book-title">${book.title}</h3>
             <span class="book-meta">${book.year}</span>
           `;
+          el.addEventListener("touchstart", () => {
+            el.classList.add("tapped");
+            setTimeout(() => el.classList.remove("tapped"), 700);
+          }, { passive: true });
           el.addEventListener("click", () => openBook(book.id));
           row.appendChild(el);
         });
@@ -810,6 +1018,26 @@
     });
 
     searchInput.addEventListener("input", render);
+
+    // ---- hero motion ----
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const heroScene = document.querySelector(".hero-scene");
+    if (reduceMotion && heroScene && heroScene.pauseAnimations) heroScene.pauseAnimations();
+
+    const heroEl = document.getElementById("hero");
+    const heroArt = document.querySelector(".hero-art");
+    if (!reduceMotion && heroEl && heroArt) {
+      let ticking = false;
+      window.addEventListener("scroll", () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const r = heroEl.getBoundingClientRect();
+          if (r.bottom > 0) heroArt.style.transform = `translate3d(0, ${Math.min(r.top * -0.12, 40)}px, 0)`;
+          ticking = false;
+        });
+      }, { passive: true });
+    }
 
     const themeToggle = document.getElementById("themeToggle");
     themeToggle.addEventListener("click", () => {

@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مكتبة عربى كمال — ديوان الشعر والأدب</title>
+  <meta name="description" content="مكتبة عربى كمال: ديوان الشعر والأدب، مكتبة رقمية بأرفف خشبية تعرض القصائد والنثريات والمقالات ككتب ذات أغلفة فنية." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #1c140e;
+      --bg-panel: #271b13;
+      --text: #f3e9dc;
+      --muted: #c7b49e;
+      --gold: #d4a24c;
+      --gold-soft: #e6c27a;
+      --shelf: #4a2e1a;
+      --shelf-edge: #2f1c0f;
+      --paper: #faf3e6;
+      --paper-text: #2a2018;
+      --ribbon: #8b1e24;
+      --border: rgba(212, 162, 76, 0.28);
+    }
+
+    body.light {
+      --bg: #f3ece1;
+      --bg-panel: #ebe0cf;
+      --text: #261b12;
+      --muted: #695542;
+      --shelf: #7a5234;
+      --shelf-edge: #53351f;
+      --border: rgba(122, 82, 52, 0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top, rgba(212, 162, 76, 0.08), transparent 45%), var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.7;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(28, 20, 14, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+    }
+    body.light header {
+      background: rgba(243, 236, 225, 0.92);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Amiri', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--gold-soft);
+    }
+    body.light .brand { color: #5b3a1e; }
+    .brand svg { width: 28px; height: 28px; fill: var(--gold); }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .search-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      min-width: 210px;
+    }
+    .btn {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+      transition: 0.2s;
+    }
+    .btn:hover, .btn.active {
+      background: var(--gold);
+      color: #1c140e;
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Main */
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    .intro {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 30px;
+    }
+    .intro h1 {
+      font-family: 'Amiri', serif;
+      font-size: 2rem;
+      color: var(--gold-soft);
+      margin-bottom: 4px;
+    }
+    body.light .intro h1 { color: #5b3a1e; }
+    .intro p { color: var(--muted); font-size: 0.95rem; }
+
+    .stats {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .stat {
+      text-align: center;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.12);
+      min-width: 82px;
+    }
+    body.light .stat { background: rgba(255, 255, 255, 0.45); }
+    .stat strong {
+      display: block;
+      font-size: 1.25rem;
+      color: var(--gold);
+    }
+    .stat span { font-size: 0.78rem; color: var(--muted); }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    /* Shelf */
+    .shelf-section { margin-bottom: 42px; }
+    .shelf-title {
+      font-family: 'Amiri', serif;
+      font-size: 1.45rem;
+      margin-bottom: 14px;
+      color: var(--gold-soft);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    body.light .shelf-title { color: #5b3a1e; }
+
+    .books-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 22px;
+      padding: 20px 20px 0;
+      align-items: end;
+    }
+
+    .shelf-plank {
+      height: 18px;
+      background: linear-gradient(180deg, var(--shelf), var(--shelf-edge));
+      border-radius: 4px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+      margin-top: 2px;
+      border-top: 2px solid rgba(255, 215, 140, 0.25);
+    }
+
+    /* Book Cover */
+    .book {
+      position: relative;
+      height: 245px;
+      border-radius: 4px 10px 10px 4px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      color: #f8efd9;
+      box-shadow:
+        -6px 0 0 rgba(0, 0, 0, 0.35) inset,
+        8px 12px 20px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(212, 162, 76, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      text-align: center;
+      overflow: hidden;
+    }
+    .book::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(212, 162, 76, 0.4);
+      border-radius: 2px 6px 6px 2px;
+      pointer-events: none;
+    }
+    .book::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 12px;
+      bottom: 0;
+      width: 2px;
+      background: rgba(0, 0, 0, 0.25);
+    }
+    .book:hover {
+      transform: translateY(-10px) rotateY(-6deg);
+      box-shadow:
+        -6px 0 0 rgba(0, 0, 0, 0.35) inset,
+        14px 20px 28px rgba(0, 0, 0, 0.55);
+    }
+    .book-tag {
+      font-size: 0.72rem;
+      color: var(--gold-soft);
+      letter-spacing: 0.5px;
+      z-index: 1;
+    }
+    .book-title {
+      font-family: 'Amiri', serif;
+      font-size: 1.28rem;
+      font-weight: 700;
+      line-height: 1.4;
+      z-index: 1;
+    }
+    .book-meta {
+      font-size: 0.78rem;
+      opacity: 0.9;
+      z-index: 1;
+    }
+    .fav-badge {
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      font-size: 0.95rem;
+      z-index: 2;
+    }
+
+    /* Open Book Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 7, 4, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .open-book {
+      position: relative;
+      background: var(--paper);
+      color: var(--paper-text);
+      max-width: 920px;
+      width: 100%;
+      max-height: 88vh;
+      border-radius: 10px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      border: 6px solid #3c2516;
+    }
+    .ribbon {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 44px;
+      background: var(--ribbon);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+      z-index: 5;
+    }
+    .page {
+      padding: 34px 30px;
+      overflow-y: auto;
+      max-height: 88vh;
+    }
+    .page-right {
+      border-left: 1px solid rgba(60, 37, 22, 0.18);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(270deg, rgba(0,0,0,0.03), transparent 18%);
+    }
+    .page-left {
+      background: linear-gradient(90deg, rgba(0,0,0,0.03), transparent 18%);
+    }
+    .open-title {
+      font-family: 'Amiri', serif;
+      font-size: 1.9rem;
+      color: #4a2e1a;
+      margin-bottom: 8px;
+    }
+    .open-meta {
+      font-size: 0.9rem;
+      color: #775d46;
+      margin-bottom: 20px;
+    }
+    .open-content {
+      font-family: 'Amiri', serif;
+      font-size: 1.25rem;
+      line-height: 2.1;
+      white-space: pre-line;
+    }
+    .reader-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(60, 37, 22, 0.15);
+    }
+    .reader-tools .btn {
+      background: #efe3cf;
+      color: #2a2018;
+      border-color: rgba(60, 37, 22, 0.25);
+    }
+    .reader-tools .btn:hover {
+      background: #4a2e1a;
+      color: #faf3e6;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 760px) {
+      .open-book { grid-template-columns: 1fr; }
+      .page-right { border-left: none; border-bottom: 1px solid rgba(60, 37, 22, 0.18); }
+      .ribbon { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22.5v-18zM6.5 4a.5.5 0 0 0-.5.5v13.7a4.5 4.5 0 0 1 .5-.03H18V4H6.5z"/>
+        </svg>
+        <span>مكتبة عربى كمال</span>
+      </div>
+      <div class="controls">
+        <input id="searchInput" class="search-box" type="search" placeholder="ابحث بالعنوان أو النوع أو السنة..." />
+        <button id="themeToggle" class="btn">وضع نهاري</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div>
+        <h1>ديوان الشعر والأدب</h1>
+        <p>مكتبة رقمية تضم القصائد والنثريات والأرشيف ككتبٍ مرصوصة على أرففٍ خشبية. انقر على أي غلاف لفتح الكتاب.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong id="statTotal">0</strong><span>إجمالي الكتب</span></div>
+        <div class="stat"><strong id="statPoems">0</strong><span>قصائد</span></div>
+        <div class="stat"><strong id="statEssays">0</strong><span>نثريات ومقالات</span></div>
+        <div class="stat"><strong id="statFavs">0</strong><span>المفضلة</span></div>
+      </div>
+    </section>
+
+    <div class="filters">
+      <button class="btn active" data-filter="all">الكل</button>
+      <button class="btn" data-filter="poem">قصائد</button>
+      <button class="btn" data-filter="essay">نثريات ومقالات</button>
+      <button class="btn" data-filter="archive">أرشيف</button>
+      <button class="btn" data-filter="fav">المفضلة</button>
+    </div>
+
+    <div id="shelvesContainer"></div>
+  </main>
+
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="open-book">
+      <div class="ribbon"></div>
+      <div class="page page-right">
+        <div>
+          <h2 id="openTitle" class="open-title"></h2>
+          <div id="openMeta" class="open-meta"></div>
+          <p id="openNote" style="font-size:0.95rem; color:#4f3c2d;"></p>
+        </div>
+        <div class="reader-tools">
+          <button id="fontMinus" class="btn">A-</button>
+          <button id="fontPlus" class="btn">A+</button>
+          <button id="favBtn" class="btn">أضف للمفضلة</button>
+          <button id="closeModal" class="btn">إغلاق الكتاب</button>
+        </div>
+      </div>
+      <div class="page page-left">
+        <div id="openContent" class="open-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © مكتبة عربى كمال — جميع الحقوق محفوظة
+  </footer>
+
+  <script>
+    const BOOKS = [
+      {
+        id: "laysa-kamithliha",
+        title: "ليس كمثلها أنثى",
+        category: "poem",
+        shelf: "ديوان القصائد المختارة",
+        year: "2013",
+        color: "linear-gradient(145deg, #5a1820, #2f0b10)",
+        note: "من أرشيف المدونة بتاريخ 22 فبراير 2013. يمكنك استبدال هذا النص النموذجي بنص قصيدتك الأصلي مباشرةً داخل الكود.",
+        content: "هنا يُوضع نص قصيدة «ليس كمثلها أنثى» كاملاً.\n\nيمكنك تعديل هذا النص داخل ملف index.html بلصق الأبيات الأصلية مكان هذه السطور لتظهر لك على صفحة الكتاب المفتوح."
+      },
+      {
+        id: "poem-2",
+        title: "قصيدة نموذجية ثانية",
+        category: "poem",
+        shelf: "ديوان القصائد المختارة",
+        year: "2014",
+        color: "linear-gradient(145deg, #1d3557, #0f1d30)",
+        note: "كتاب نموذجي لعرض شكل الرف — استبدله بعنوان ونص قصيدتك.",
+        content: "هذا نص نموذجي للعرض داخل الكتاب المفتوح.\n\nأضف هنا قصيدتك التالية لتظهر تلقائياً على رف ديوان القصائد المختارة."
+      },
+      {
+        id: "poem-3",
+        title: "قصيدة نموذجية ثالثة",
+        category: "poem",
+        shelf: "ديوان القصائد المختارة",
+        year: "2015",
+        color: "linear-gradient(145deg, #1f4d3a, #0f291e)",
+        note: "كتاب نموذجي لعرض تنوع ألوان الأغلفة الملكية.",
+        content: "هذا نص نموذجي للعرض.\n\nيمكنك نسخ أي عنصر في قائمة BOOKS وإضافة قصائد ومقالات جديدة بسهولة."
+      },
+      {
+        id: "essay-1",
+        title: "مقال أدبي نموذجي",
+        category: "essay",
+        shelf: "نثريات ومقالات أدبية",
+        year: "2016",
+        color: "linear-gradient(145deg, #4a3520, #261b0f)",
+        note: "مقال أو خاطرة نثرية — استبدل النص بمقالاتك الفعلية.",
+        content: "هذا موضع مخصص للنثريات والمقالات الأدبية.\n\nيدعم القراءة المريحة مع إمكانية تكبير وتصغير الخط وحفظ النص في المفضلة."
+      },
+      {
+        id: "essay-2",
+        title: "خاطرة نثرية نموذجية",
+        category: "essay",
+        shelf: "نثريات ومقالات أدبية",
+        year: "2017",
+        color: "linear-gradient(145deg, #3f2a4d, #201429)",
+        note: "كتاب نموذجي على رف النثريات والمقالات.",
+        content: "يمكنك وضع أي خاطرة أو مقال نقدي أو تأمل أدبي هنا ليظهر ككتاب مستقل على الرف."
+      },
+      {
+        id: "archive-1",
+        title: "من الأرشيف المبكر",
+        category: "archive",
+        shelf: "الأرشيف والكتابات المبكرة",
+        year: "2012",
+        color: "linear-gradient(145deg, #3b3b3b, #1d1d1d)",
+        note: "رف مخصص للأرشيف والكتابات القديمة.",
+        content: "مساحة مخصصة لحفظ المسودات والكتابات المبكرة مع توثيق سنة النشر."
+      }
+    ];
+
+    const CATEGORY_LABELS = {
+      poem: "قصيدة",
+      essay: "نثر ومقال",
+      archive: "أرشيف"
+    };
+
+    let currentFilter = "all";
+    let currentBookId = null;
+    let fontSize = 1.25;
+    let favs = JSON.parse(localStorage.getItem("arby_favs") || "[]");
+
+    const shelvesContainer = document.getElementById("shelvesContainer");
+    const searchInput = document.getElementById("searchInput");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const openTitle = document.getElementById("openTitle");
+    const openMeta = document.getElementById("openMeta");
+    const openNote = document.getElementById("openNote");
+    const openContent = document.getElementById("openContent");
+    const favBtn = document.getElementById("favBtn");
+
+    function updateStats() {
+      document.getElementById("statTotal").textContent = BOOKS.length;
+      document.getElementById("statPoems").textContent = BOOKS.filter(b => b.category === "poem").length;
+      document.getElementById("statEssays").textContent = BOOKS.filter(b => b.category === "essay").length;
+      document.getElementById("statFavs").textContent = favs.length;
+    }
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = BOOKS.filter(b => {
+        const matchFilter =
+          currentFilter === "all" ||
+          (currentFilter === "fav" ? favs.includes(b.id) : b.category === currentFilter);
+        const matchQuery =
+          !q ||
+          b.title.toLowerCase().includes(q) ||
+          b.year.includes(q) ||
+          CATEGORY_LABELS[b.category].toLowerCase().includes(q);
+        return matchFilter && matchQuery;
+      });
+
+      const grouped = {};
+      filtered.forEach(b => {
+        if (!grouped[b.shelf]) grouped[b.shelf] = [];
+        grouped[b.shelf].push(b);
+      });
+
+      shelvesContainer.innerHTML = "";
+      const shelves = Object.keys(grouped);
+      if (!shelves.length) {
+        shelvesContainer.innerHTML = `<p style="text-align:center;color:var(--muted);padding:40px 0;">لا توجد كتب مطابقة للبحث أو التصفية الحالية.</p>`;
+        updateStats();
+        return;
+      }
+
+      shelves.forEach(shelfName => {
+        const sec = document.createElement("section");
+        sec.className = "shelf-section";
+        sec.innerHTML = `<h2 class="shelf-title">${shelfName}</h2>`;
+        const row = document.createElement("div");
+        row.className = "books-row";
+
+        grouped[shelfName].forEach(book => {
+          const isFav = favs.includes(book.id);
+          const el = document.createElement("article");
+          el.className = "book";
+          el.style.background = book.color;
+          el.innerHTML = `
+            ${isFav ? '<span class="fav-badge" title="في المفضلة">★</span>' : ""}
+            <span class="book-tag">${CATEGORY_LABELS[book.category]}</span>
+            <h3 class="book-title">${book.title}</h3>
+            <span class="book-meta">${book.year}</span>
+          `;
+          el.addEventListener("click", () => openBook(book.id));
+          row.appendChild(el);
+        });
+
+        sec.appendChild(row);
+        const plank = document.createElement("div");
+        plank.className = "shelf-plank";
+        sec.appendChild(plank);
+        shelvesContainer.appendChild(sec);
+      });
+
+      updateStats();
+    }
+
+    function openBook(id) {
+      const book = BOOKS.find(b => b.id === id);
+      if (!book) return;
+      currentBookId = id;
+      openTitle.textContent = book.title;
+      openMeta.textContent = `${CATEGORY_LABELS[book.category]} • ${book.year} • ${book.shelf}`;
+      openNote.textContent = book.note;
+      openContent.textContent = book.content;
+      openContent.style.fontSize = `${fontSize}rem`;
+      favBtn.textContent = favs.includes(id) ? "إزالة من المفضلة" : "أضف للمفضلة";
+      modalBackdrop.classList.add("open");
+    }
+
+    document.getElementById("closeModal").addEventListener("click", () => {
+      modalBackdrop.classList.remove("open");
+    });
+    modalBackdrop.addEventListener("click", e => {
+      if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
+    });
+
+    document.getElementById("fontPlus").addEventListener("click", () => {
+      fontSize = Math.min(2.0, +(fontSize + 0.12).toFixed(2));
+      openContent.style.fontSize = `${fontSize}rem`;
+    });
+    document.getElementById("fontMinus").addEventListener("click", () => {
+      fontSize = Math.max(0.95, +(fontSize - 0.12).toFixed(2));
+      openContent.style.fontSize = `${fontSize}rem`;
+    });
+
+    favBtn.addEventListener("click", () => {
+      if (!currentBookId) return;
+      if (favs.includes(currentBookId)) {
+        favs = favs.filter(id => id !== currentBookId);
+      } else {
+        favs.push(currentBookId);
+      }
+      localStorage.setItem("arby_favs", JSON.stringify(favs));
+      favBtn.textContent = favs.includes(currentBookId) ? "إزالة من المفضلة" : "أضف للمفضلة";
+      render();
+    });
+
+    document.querySelectorAll(".filters .btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filters .btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        render();
+      });
+    });
+
+    searchInput.addEventListener("input", render);
+
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("light");
+      themeToggle.textContent = document.body.classList.contains("light") ? "وضع المكتبة" : "وضع نهاري";
+    });
+
+    render();
+  </script>
+</body>
+</html>
